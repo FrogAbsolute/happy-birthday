@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>С Днём Рождения, Аня и Настя! 🎉</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #fff9f4;
+      --bg-peach: #ffede2;
+      --card-bg: #ffffff;
+      --pink-soft: #ffd6e0;
+      --pink-accent: #ff6b9d;
+      --amber-accent: #ff9f43;
+      --text-main: #3d2c2e;
+      --text-muted: #7a6265;
+      --shadow: 0 14px 35px rgba(186, 114, 125, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(160deg, var(--bg-cream) 0%, var(--bg-peach) 50%, #ffe6ee 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Плавающие фоновые элементы */
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .float-item {
+      position: absolute;
+      font-size: 1.8rem;
+      opacity: 0.25;
+      animation: floatUp 14s infinite linear;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) rotate(0deg); }
+      100% { transform: translateY(-15vh) rotate(360deg); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    /* Шапка */
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      animation: fadeDown 0.8s ease-out;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fff;
+      color: var(--pink-accent);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(255, 107, 157, 0.15);
+      margin-bottom: 18px;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(2.2rem, 6vw, 3.5rem);
+      color: var(--pink-accent);
+      text-shadow: 2px 4px 0px rgba(255, 255, 255, 0.9);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto;
+      font-weight: 600;
+    }
+
+    /* Сетка карточек именинниц */
+    .girls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 42px rgba(186, 114, 125, 0.22);
+    }
+
+    .avatar-box {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+    }
+
+    .anya-avatar {
+      background: linear-gradient(135deg, #ffe29f 0%, #ffa99f 100%);
+    }
+
+    .nastya-avatar {
+      background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+    }
+
+    .mini-sticker {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      background: #fff;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .card h2 {
+      text-align: center;
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .role-tag {
+      display: block;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--amber-accent);
+      margin-bottom: 16px;
+    }
+
+    .nastya-role {
+      color: var(--pink-accent);
+    }
+
+    .facts-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.98rem;
+    }
+
+    .facts-list li {
+      background: var(--bg-cream);
+      padding: 10px 14px;
+      border-radius: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .facts-list span.ico {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    /* Интерактивный блок */
+    .interactive-box {
+      background: linear-gradient(135deg, #fff 0%, #fff4ec 100%);
+      border-radius: 28px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 36px;
+      border: 2px dashed #ffc2d4;
+    }
+
+    .interactive-box h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .interactive-box p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+    }
+
+    .btn-celebrate {
+      background: linear-gradient(135deg, #ff6b9d 0%, #ff9f43 100%);
+      color: #fff;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      font-family: 'Nunito', sans-serif;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(255, 107, 157, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-celebrate:hover {
+      transform: scale(1.04);
+      box-shadow: 0 14px 28px rgba(255, 107, 157, 0.45);
+    }
+
+    .btn-celebrate:active {
+      transform: scale(0.97);
+    }
+
+    .prediction-result {
+      margin-top: 18px;
+      min-height: 28px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--pink-accent);
+      background: #fff;
+      padding: 14px 18px;
+      border-radius: 16px;
+      display: none;
+      animation: popIn 0.35s ease;
+    }
+
+    /* Блок главного поздравления */
+    .wish-section {
+      background: var(--card-bg);
+      border-radius: 32px;
+      padding: 36px 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .wish-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .wish-header h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .wish-text {
+      font-size: 1.08rem;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .highlight-quote {
+      background: linear-gradient(120deg, #fff0f5 0%, #fff6eb 100%);
+      border-left: 4px solid var(--pink-accent);
+      padding: 16px 20px;
+      border-radius: 0 16px 16px 0;
+      font-weight: 700;
+      font-size: 1.12rem;
+      color: #5c3a40;
+    }
+
+    .signatures {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 2px solid #f7e6ea;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sig-authors {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--pink-accent);
+    }
+
+    .sig-date {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Canvas для конфетти */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 520px) {
+      .wish-section { padding: 26px 20px; }
+      .card { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="floating-bg" aria-hidden="true">
+    <span class="float-item" style="left: 8%; animation-delay: 0s;">🎂</span>
+    <span class="float-item" style="left: 24%; animation-delay: 3s;">🧸</span>
+    <span class="float-item" style="left: 48%; animation-delay: 6s;">✨</span>
+    <span class="float-item" style="left: 72%; animation-delay: 2s;">🎈</span>
+    <span class="float-item" style="left: 88%; animation-delay: 5s;">💖</span>
+  </div>
+
+  <main class="container">
+    <header>
+      <div class="badge">ДЕНЬ 2-Й В ОБЩАГЕ • ОФИЦИАЛЬНЫЙ ПРАЗДНИК</div>
+      <h1>С Днём Рождения,<br>Аня и Настя!</h1>
+      <p class="subtitle">
+        Мы знакомы всего один день, но уже точно знаем: вы — лучшее комбо этого этажа.
+        С двойным праздником вас, девчонки! 🥂✨
+      </p>
+    </header>
+
+    <!-- Досье именинниц -->
+    <section class="girls-grid">
+      <!-- Карточка Ани -->
+      <article class="card">
+        <div class="avatar-box anya-avatar">
+          😂
+          <div class="mini-sticker" title="Тот самый Гриша">🪳</div>
+        </div>
+        <h2>Аня</h2>
+        <span class="role-tag">Человек-позитив и «Таракан Гриша»</span>
+        <ul class="facts-list">
+          <li>
+            <span class="ico">🤣</span>
+            <span><strong>Суперсила:</strong> Смех, который моментально поднимает настроение всем вокруг и лечит любую усталость.</span>
+          </li>
+          <li>
+            <span class="ico">🪳</span>
+            <span><strong>Локальный мем:</strong> Единственный в мире «таракан Гриша», которому рады в любой комнате (но только в виде Ани!).</span>
+          </li>
+          <li>
+            <span class="ico">🌟</span>
+            <span><strong>Пожелание:</strong> Пусть поводов для твоего фирменного смеха будет по сто штук на дню!</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Карточка Насти -->
+      <article class="card">
+        <div class="avatar-box nastya-avatar">
+          🧸
+          <div class="mini-sticker" title="Анти-тараканья защита">🛡️</div>
+        </div>
+        <h2>Настя</h2>
+        <span class="role-tag nastya-role">Хранительница розового мишки</span>
+        <ul class="facts-list">
+          <li>
+            <span class="ico">🧸</span>
+            <span><strong>Верный напарник:</strong> Розовый мишка средненького размера, который отвечает за уют и обнимашки.</span>
+          </li>
+          <li>
+            <span class="ico">🌸</span>
+            <span><strong>Суперсила:</strong> Искренность, тёплая энергия и умение делать атмосферу вокруг по-настоящему душевной.</span>
+          </li>
+          <li>
+            <span class="ico">🚫</span>
+            <span><strong>Важный закон этажа:</strong> Настоящим тараканам вход к Насте строго запрещён. Все Гриши — только в человеческом обличье!</span>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Интерактивная кнопка -->
+    <section class="interactive-box">
+      <h3>🎁 Генератор общажного счастья на этот год</h3>
+      <p>Нажмите на кнопку, чтобы запустить праздничный салют и узнать, что вас ждёт!</p>
+      <button class="btn-celebrate" id="celebrateBtn">Запустить салют и получить предсказание ✨</button>
+      <div class="prediction-result" id="predictionBox"></div>
+    </section>
+
+    <!-- Общее пожелание от Андрея и Макса -->
+    <section class="wish-section">
+      <div class="wish-header">
+        <h2>💌 Наше большое пожелание для вас</h2>
+      </div>
+      <div class="wish-text">
+        <p>
+          Аня и Настя! Иногда хватает одного вечера, чтобы понять — рядом поселились по-настоящему классные, светлые и весёлые люди. И то, что вы обе родились в один день, — это вообще отдельный вид магии!
+        </p>
+        <p>
+          От всей души желаем вам <strong>огромного, настоящего счастья</strong> — такого, чтобы глаза горели каждый день, чтобы рядом всегда были надёжные люди, а любые мечты сбывались легко и красиво.
+        </p>
+        <div class="highlight-quote">
+          Пусть в жизни будет меньше поводов для грусти и переживаний, больше тёплых вечеров, громкого смеха, удачи во всех делах и ни одного непрошеного усатого гостя в комнате! 🧸✨
+        </div>
+        <p>
+          Оставайтесь такими же живыми, добрыми и настоящими. А если вдруг понадобится помощь, компания или просто повод посмеяться — вы знаете, в какую дверь стучать!
+        </p>
+      </div>
+
+      <div class="signatures">
+        <div class="sig-authors">С теплом, ваши соседи — Андрей и Макс 🤝🎉</div>
+        <div class="sig-date">Начало легендарной дружбы • 2026</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Предсказания на год
+    const predictions = [
+      "✨ В этом году у вас будет столько счастья и смеха, что соседи с других этажей начнут завидовать!",
+      "🧸 Розовый мишка официально принесёт удачу на все экзамены, зачёты и важные дела!",
+      "🛡️ Официальный указ: ни один настоящий таракан не посмеет приблизиться к вашей комнате ближе чем на километр!",
+      "🍕 Вас ждёт год внезапных вкусняшек, тёплых посиделок и самых крутых историй!",
+      "💖 Пусть этот год подарит вам море любви, ярких поездок и исполнение самого заветного желания!",
+      "😂 Анин смех и Настина улыбка в этом году откроют любые двери и растопят любое сердце!"
+    ];
+
+    let lastIndex = -1;
+    const btn = document.getElementById('celebrateBtn');
+    const box = document.getElementById('predictionBox');
+
+    btn.addEventListener('click', () => {
+      launchConfetti();
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * predictions.length);
+      } while (idx === lastIndex);
+      lastIndex = idx;
+
+      box.style.display = 'block';
+      box.style.animation = 'none';
+      void box.offsetWidth; // перезапуск анимации
+      box.style.animation = 'popIn 0.35s ease';
+      box.textContent = predictions[idx];
+    });
+
+    // Простой и красивый движок конфетти
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const colors = ['#ff6b9d', '#ff9f43', '#ffd166', '#a29bfe', '#fd79a8', '#55efc4'];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      for (let i = 0; i < 110; i++) {
+        particles.push({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 160,
+          y: canvas.height * 0.55,
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() - 1.2) * 13,
+          size: Math.random() * 8 + 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 10,
+          alpha: 1
+        });
+      }
+    }
+
+    function updateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.32; // гравитация
+        p.vx *= 0.99;
+        p.rotation += p.vRot;
+        p.alpha -= 0.008;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          return;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        ctx.restore();
+      });
+      requestAnimationFrame(updateConfetti);
+    }
+
+    updateConfetti();
+    // Небольшой салют при открытии страницы
+    window.addEventListener('load', () => {
+      setTimeout(launchConfetti, 450);
+    });
+  </script>
+</body>
+</html>
